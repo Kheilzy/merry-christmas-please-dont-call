@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Selamat Natal, Jangan Telepon · Merry Christmas, Please Don't Call</title>
-  <meta name="description" content="Ucapan Natal yang meriah, jujur, dan penuh damai — terinspirasi dari lagu 'Merry Christmas, Please Don't Call' oleh Bleachers." />
+  <meta name="description" content="Ucapan Natal yang hangat dan jujur, dilengkapi puisi musim dingin serta lirik dan musik resmi 'Merry Christmas, Please Don't Call' oleh Bleachers." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- Ambient Snowfall & Festive Particles Canvas -->
+  <!-- Ambient Snowfall Canvas -->
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
   <!-- Festive String of Christmas Fairy Lights -->
@@ -23,21 +23,21 @@
   <header class="top-bar">
     <div class="brand-pill">
       <span class="status-dot"></span>
-      <span data-i18n="statusPill">Mode Jangan Ganggu · Natal 2026</span>
+      <span data-i18n="statusPill">Jangan Ganggu · Malam Natal</span>
     </div>
 
     <div class="top-controls">
-      <button id="sound-toggle" class="icon-btn" type="button" aria-label="Toggle festive sound" title="Suara Natal">
-        <span class="btn-icon" id="sound-icon">🔇</span>
-        <span class="btn-label" data-i18n="soundOff">Suara Mati</span>
+      <button id="music-toggle-top" class="icon-btn" type="button" aria-label="Putar atau jeda lagu latar">
+        <span class="btn-icon" id="music-top-icon">▶</span>
+        <span class="btn-label" data-i18n="musicPlay">Putar Lagu</span>
       </button>
 
-      <button id="blizzard-toggle" class="icon-btn" type="button" aria-label="Toggle heavy snow" title="Mode Salju Lebat">
+      <button id="blizzard-toggle" class="icon-btn" type="button" aria-label="Ubah intensitas salju">
         <span class="btn-icon">❄️</span>
-        <span class="btn-label" data-i18n="snowNormal">Salju Tenang</span>
+        <span class="btn-label" data-i18n="snowNormal">Salju Rintik</span>
       </button>
 
-      <div class="lang-switch" role="group" aria-label="Language switcher">
+      <div class="lang-switch" role="group" aria-label="Pilih bahasa">
         <button type="button" class="lang-btn active" data-lang="id">ID</button>
         <button type="button" class="lang-btn" data-lang="en">EN</button>
       </div>
@@ -48,96 +48,102 @@
     <!-- Hero Section -->
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow" data-i18n="eyebrow">TERINSPIRASI DARI BLEACHERS · EDISI NATAL DAMAI</p>
         <h1 class="hero-title">
           <span data-i18n="heroTitleLine1">Selamat Natal,</span><br />
-          <em class="highlight-serif" data-i18n="heroTitleLine2">Tolong Jangan Telepon.</em>
+          <em class="highlight-serif" data-i18n="heroTitleLine2">Jangan Telepon.</em>
         </h1>
-        <p class="hero-subtitle" data-i18n="heroSubtitle">
-          Semoga malam Natalmu hangat, penuh cahaya, dan meriah — cukup dari kejauhan. Tahun ini kita merayakan sukacita tanpa drama masa lalu di layar ponsel.
-        </p>
+
+        <!-- Dynamic Poem fetched from PoetryDB -->
+        <figure class="hero-poem" id="hero-poem" aria-live="polite">
+          <blockquote class="poem-lines" id="poem-lines">
+            Again at Christmas did we weave<br />
+            The holly round the Christmas hearth;<br />
+            The silent snow possess'd the earth,<br />
+            And calmly fell our Christmas-eve.
+          </blockquote>
+          <figcaption class="poem-meta">
+            <span id="poem-title-author">— In Memoriam A.H.H.: 78, Lord Alfred Tennyson</span>
+            <span class="poem-source-tag">PoetryDB</span>
+          </figcaption>
+        </figure>
 
         <div class="hero-actions">
-          <a href="#card-studio" class="btn-primary" data-i18n="ctaCreateCard">Buat Kartu Ucapan</a>
-          <button id="celebrate-btn" class="btn-secondary" type="button" data-i18n="ctaCelebrate">✨ Nyalakan Kemeriahan</button>
-        </div>
-
-        <div class="peace-counter">
-          <span class="counter-badge">🛡️</span>
-          <div>
-            <div class="counter-value"><span id="peace-count">0</span> <span data-i18n="peaceUnit">kali</span></div>
-            <div class="counter-label" data-i18n="peaceLabel">Kedamaian Natal berhasil dijaga</div>
-          </div>
+          <a href="#card-studio" class="btn-primary" data-i18n="ctaCreateCard">Tulis Ucapan</a>
+          <button id="next-poem-btn" class="btn-secondary" type="button" data-i18n="ctaNextPoem">✦ Puisi Lain</button>
         </div>
       </div>
 
-      <!-- Interactive Incoming Call Phone Widget -->
-      <div class="phone-stage">
-        <div class="phone-glow" aria-hidden="true"></div>
-        <div class="phone-frame" id="phone-frame">
-          <div class="phone-notch">
-            <span class="notch-speaker"></span>
-            <span class="notch-cam"></span>
-          </div>
-
-          <div class="phone-status-bar">
-            <span id="phone-clock">23:59</span>
-            <span class="dnd-badge">🌙 DND</span>
-          </div>
-
-          <!-- Incoming Call View -->
-          <div class="call-screen" id="call-screen">
-            <div class="call-label" data-i18n="incomingCall">PANGGILAN MASUK · MALAM NATAL</div>
-
-            <div class="caller-avatar" id="caller-avatar">
-              <span class="avatar-ring"></span>
-              <span class="avatar-emoji" id="caller-emoji">📞</span>
+      <!-- Synced Sing-Along Lyric Script & Official Backsound Player -->
+      <div class="lyrics-stage">
+        <div class="lyrics-glow" aria-hidden="true"></div>
+        <section class="lyrics-card" aria-label="Pemutar lagu dan lirik sinkron">
+          <!-- Player Header -->
+          <div class="lyrics-header">
+            <div class="track-meta">
+              <div class="equalizer" id="equalizer" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div>
+                <h2 class="track-title">Merry Christmas, Please Don't Call</h2>
+                <p class="track-artist">Bleachers · <span id="lyrics-status" data-i18n="lyricsReady">Siap diputar</span></p>
+              </div>
             </div>
 
-            <h2 class="caller-name" id="caller-name">Masa Lalu</h2>
-            <p class="caller-note" id="caller-note">"Lagi apa? Tiba-tiba kangen suasana Natal dulu..."</p>
+            <button type="button" class="play-circle-btn" id="play-pause-btn" aria-label="Putar atau jeda lagu">
+              <span id="play-pause-icon">▶</span>
+            </button>
+          </div>
 
-            <!-- Caller Preset Pills -->
-            <div class="caller-presets" role="group" aria-label="Pilih penelepon">
-              <button type="button" class="preset-chip active" data-caller="past" data-i18n="callerPast">Masa Lalu</button>
-              <button type="button" class="preset-chip" data-caller="drama" data-i18n="callerDrama">Drama 2025</button>
-              <button type="button" class="preset-chip" data-caller="ghost" data-i18n="callerGhost">Teman Musiman</button>
-            </div>
-
-            <div class="call-buttons">
-              <button type="button" class="call-btn decline" id="decline-btn">
-                <span class="call-btn-circle">✕</span>
-                <span class="call-btn-text" data-i18n="btnDecline">Tolak &amp; Damai</span>
-              </button>
-
-              <button type="button" class="call-btn accept" id="accept-btn">
-                <span class="call-btn-circle">✆</span>
-                <span class="call-btn-text" data-i18n="btnAccept">Angkat?</span>
-              </button>
+          <!-- Scrollable Sing-Along Lyrics Viewport -->
+          <div class="lyrics-viewport" id="lyrics-viewport" tabindex="0">
+            <div class="lyrics-list" id="lyrics-list">
+              <p class="lyrics-placeholder" data-i18n="lyricsLoading">Memuat lirik tersinkronisasi...</p>
             </div>
           </div>
 
-          <!-- Peace Protected View (after declining) -->
-          <div class="peace-screen hidden" id="peace-screen">
-            <div class="peace-icon">🎄✨</div>
-            <h2 class="peace-title" data-i18n="peaceTitle">Panggilan Ditolak</h2>
-            <p class="peace-desc" data-i18n="peaceDesc">
-              Selamat Natal untukmu di sana. Di sini cokelat panas masih hangat, lampu pohon menyala, dan hati tetap tenang.
-            </p>
-            <div class="peace-quote" data-i18n="peaceQuote">"Merry Christmas, please don't call."</div>
-            <button type="button" class="btn-ghost-sm" id="ring-again-btn" data-i18n="btnRingAgain">Simulasi Panggilan Lagi</button>
+          <!-- Progress & Audio Controls -->
+          <div class="player-footer">
+            <div class="progress-row">
+              <span class="time-label" id="time-current">0:00</span>
+              <input
+                type="range"
+                id="seek-bar"
+                class="seek-bar"
+                min="0"
+                max="202"
+                step="0.5"
+                value="0"
+                aria-label="Posisi lagu"
+              />
+              <span class="time-label" id="time-total">3:22</span>
+            </div>
+
+            <div class="player-subbar">
+              <span class="sync-hint" data-i18n="lyricsHint">Klik baris lirik mana saja untuk lompat ke bagian itu</span>
+              <div class="player-mini-actions">
+                <button type="button" class="mini-pill-btn" id="mute-btn" aria-label="Bisukan atau bunyikan audio">🔊</button>
+                <button type="button" class="mini-pill-btn" id="toggle-video-btn" data-i18n="btnVideo">Video</button>
+              </div>
+            </div>
+
+            <!-- Official YouTube IFrame Host (powers real backsound & stays toggleable) -->
+            <div class="yt-drawer" id="yt-drawer">
+              <div class="yt-frame-wrap">
+                <div id="yt-player-host"></div>
+              </div>
+            </div>
           </div>
-        </div>
+        </section>
       </div>
     </section>
 
     <!-- Greeting Card Studio -->
     <section class="studio-section" id="card-studio">
       <div class="section-header">
-        <p class="eyebrow" data-i18n="studioEyebrow">STUDIO KARTU UCAPAN</p>
-        <h2 class="section-title" data-i18n="studioTitle">Ucapan Natal yang Jujur &amp; Berkelas</h2>
+        <p class="eyebrow" data-i18n="studioEyebrow">KARTU UCAPAN</p>
+        <h2 class="section-title" data-i18n="studioTitle">Tulis Ucapan Natalmu Sendiri</h2>
         <p class="section-desc" data-i18n="studioDesc">
-          Pilih nuansa ucapan, tulis nama penerima (opsional), lalu salin untuk dikirim — atau cukup simpan untuk diri sendiri.
+          Pilih nada yang paling pas buat malam ini, isi nama kalau mau, lalu salin — entah buat dikirim, atau sekadar disimpan sendiri.
         </p>
       </div>
 
@@ -145,12 +151,12 @@
         <!-- Controls Panel -->
         <div class="studio-controls glass-card">
           <div class="form-group">
-            <label for="recipient-input" class="form-label" data-i18n="labelRecipient">Untuk siapa? (opsional)</label>
+            <label for="recipient-input" class="form-label" data-i18n="labelRecipient">Buat siapa? (opsional)</label>
             <input
               type="text"
               id="recipient-input"
               class="form-input"
-              placeholder="Contoh: Kamu di Seberang Sana"
+              placeholder="Misal: Kamu di seberang sana"
               maxlength="40"
             />
           </div>
@@ -161,24 +167,24 @@
               type="text"
               id="sender-input"
               class="form-input"
-              placeholder="Contoh: Aku yang Sudah Tenang"
+              placeholder="Misal: Aku yang sudah tenang"
               maxlength="40"
             />
           </div>
 
           <div class="form-group">
-            <span class="form-label" data-i18n="labelMood">Pilih Nuansa Ucapan</span>
+            <span class="form-label" data-i18n="labelMood">Pilih Suasana</span>
             <div class="mood-grid" id="mood-grid">
               <button type="button" class="mood-btn active" data-mood="warm" data-i18n="moodWarm">🕯️ Hangat dari Jauh</button>
-              <button type="button" class="mood-btn" data-mood="boundary" data-i18n="moodBoundary">🔕 Elegan &amp; Tegas</button>
-              <button type="button" class="mood-btn" data-mood="nostalgia" data-i18n="moodNostalgia">❄️ Nostalgia Malam</button>
-              <button type="button" class="mood-btn" data-mood="festive" data-i18n="moodFestive">🥂 Meriah &amp; Santai</button>
+              <button type="button" class="mood-btn" data-mood="boundary" data-i18n="moodBoundary">🔕 Jaga Jarak</button>
+              <button type="button" class="mood-btn" data-mood="nostalgia" data-i18n="moodNostalgia">❄️ Nostalgia Desember</button>
+              <button type="button" class="mood-btn" data-mood="festive" data-i18n="moodFestive">🥂 Santai Aja</button>
             </div>
           </div>
 
           <div class="studio-btn-row">
-            <button type="button" class="btn-secondary" id="shuffle-card-btn" data-i18n="btnShuffle">🎲 Acak Kalimat</button>
-            <button type="button" class="btn-primary" id="copy-card-btn" data-i18n="btnCopy">📋 Salin Ucapan</button>
+            <button type="button" class="btn-secondary" id="shuffle-card-btn" data-i18n="btnShuffle">Ganti Kalimat</button>
+            <button type="button" class="btn-primary" id="copy-card-btn" data-i18n="btnCopy">Salin Kartu</button>
           </div>
         </div>
 
@@ -186,59 +192,77 @@
         <article class="postcard" id="postcard" aria-live="polite">
           <div class="postcard-inner">
             <div class="postcard-top">
-              <span class="postcard-tag">❄ DEC 25 · DO NOT DISTURB</span>
+              <span class="postcard-tag">❄ 25 DES · JANGAN GANGGU</span>
               <div class="postcard-stamp" aria-hidden="true">
                 <span>🎄</span>
                 <small>2026</small>
               </div>
             </div>
 
-            <div class="postcard-to" id="card-to">Untuk: Kamu di Seberang Sana</div>
+            <div class="postcard-to" id="card-to">Buat: Kamu di seberang sana</div>
             <blockquote class="postcard-message" id="card-message">
-              Selamat Natal. Aku sungguh berharap harimu penuh kehangatan dan tawa — cukup rayakan di sana, biarkan teleponku tetap sunyi malam ini.
+              Selamat Natal. Semoga malammu di sana hangat dan ramai tawa — cukup sampai di situ ya, biarkan ponselku sepi malam ini.
             </blockquote>
 
             <div class="postcard-footer">
-              <span class="postcard-from" id="card-from">— Aku yang Sudah Tenang</span>
-              <span class="postcard-vibe" id="card-vibe">♫ Bleachers Holiday Mood</span>
+              <span class="postcard-from" id="card-from">— Aku yang sudah tenang</span>
+              <span class="postcard-vibe">♫ Merry Christmas, Please Don't Call</span>
             </div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Holiday Peace Manifesto -->
+    <!-- Quiet Holiday Notes -->
     <section class="manifesto-section">
       <div class="section-header">
-        <p class="eyebrow" data-i18n="manifestoEyebrow">MANIFESTO NATAL DAMAI</p>
-        <h2 class="section-title" data-i18n="manifestoTitle">Tiga Aturan Malam Ini</h2>
+        <p class="eyebrow" data-i18n="manifestoEyebrow">CATATAN MALAM NATAL</p>
+        <h2 class="section-title" data-i18n="manifestoTitle">Biar Natal Ini Lebih Tenang</h2>
       </div>
 
       <div class="manifesto-grid">
         <div class="manifesto-card glass-card">
           <div class="manifesto-num">01</div>
-          <h3 data-i18n="rule1Title">Rayakan dengan Meriah</h3>
-          <p data-i18n="rule1Desc">Nyalakan lampu Natal paling terang, putar musik favorit, dan nikmati kebersamaan dengan orang-orang yang benar-benar hadir untukmu.</p>
+          <h3 data-i18n="rule1Title">Rayakan Bareng yang Benar-Benar Ada</h3>
+          <p data-i18n="rule1Desc">Nyalakan lampu paling hangat, putar lagu kesukaan, dan nikmati malam ini sama orang-orang yang tulus nemenin kamu.</p>
         </div>
 
         <div class="manifesto-card glass-card">
           <div class="manifesto-num">02</div>
-          <h3 data-i18n="rule2Title">Jaga Batasan dengan Elegan</h3>
-          <p data-i18n="rule2Desc">Mengaktifkan mode Jangan Ganggu bukan berarti membenci. Kadang cara terbaik merayakan Natal adalah menjaga ketenangan pikiran sendiri.</p>
+          <h3 data-i18n="rule2Title">Senyap Itu Bukan Berarti Benci</h3>
+          <p data-i18n="rule2Desc">Menyalakan mode Jangan Ganggu bukan soal dendam. Kadang cara paling sederhana buat sayang sama diri sendiri ya menjaga kepala tetap tenang.</p>
         </div>
 
         <div class="manifesto-card glass-card">
           <div class="manifesto-num">03</div>
-          <h3 data-i18n="rule3Title">Doakan Baik dari Kejauhan</h3>
-          <p data-i18n="rule3Desc">Seperti pesan di balik lagu Bleachers: kita bisa mendoakan kebahagiaan seseorang di hari Natal, tanpa harus membuka pintu yang sudah ditutup.</p>
+          <h3 data-i18n="rule3Title">Doakan Baik, Meski dari Jauh</h3>
+          <p data-i18n="rule3Desc">Kita tetap bisa berharap seseorang punya Natal yang indah, tanpa harus membuka lagi pintu yang memang sudah waktunya ditutup.</p>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p data-i18n="footerCredit">
-      Terinspirasi dari <strong>"Merry Christmas, Please Don't Call"</strong> oleh Bleachers · Dibuat dengan kehangatan Natal &amp; batasan yang sehat.
+    <div class="footer-sources">
+      <div class="source-item">
+        <span class="source-label" data-i18n="srcMusicLabel">Musik:</span>
+        <a href="https://www.youtube.com/watch?v=aMqOtlVwQYM" target="_blank" rel="noopener noreferrer">
+          "Merry Christmas, Please Don't Call" — Bleachers (YouTube Official)
+        </a>
+        <span class="source-sep">·</span>
+        <a href="https://open.spotify.com/track/0UOG0zUn7t8m8QcxfzR7AH" target="_blank" rel="noopener noreferrer">Spotify</a>
+      </div>
+
+      <div class="source-item">
+        <span class="source-label" data-i18n="srcLyricsLabel">Sinkronisasi Lirik:</span>
+        <a href="https://lrclib.net" target="_blank" rel="noopener noreferrer">LRCLIB</a>
+        <span class="source-sep">·</span>
+        <span class="source-label" data-i18n="srcPoemLabel">Sumber Puisi:</span>
+        <a href="https://poetrydb.org" target="_blank" rel="noopener noreferrer">PoetryDB</a>
+      </div>
+    </div>
+    <p class="footer-note" data-i18n="footerCredit">
+      Selamat Natal — semoga malammu hangat, meriah, dan tenang.
     </p>
   </footer>
 
