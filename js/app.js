@@ -1,263 +1,264 @@
 /* =========================================================
-   Merry Christmas, Please Don't Call — Interactive App Logic
+   Selamat Natal, Jangan Telepon — v2 Refactored App Logic
+   - Live PoetryDB Christmas/Winter Poems
+   - Official Bleachers YouTube IFrame Backsound
+   - Real-Time Synced Sing-Along Lyrics via LRCLIB
+   - Naturalized Indonesian & English UI
    ========================================================= */
 
 (() => {
   // ---------------------------------------------------------
-  // 1. Translations & Curated Content (ID & EN)
+  // 1. Translations & Naturalized Copy (ID & EN)
   // ---------------------------------------------------------
   const i18n = {
     id: {
-      statusPill: "Mode Jangan Ganggu · Natal 2026",
-      soundOff: "Suara Mati",
-      soundOn: "Suara Aktif",
-      snowNormal: "Salju Tenang",
-      snowHeavy: "Badai Salju",
-      eyebrow: "TERINSPIRASI DARI BLEACHERS · EDISI NATAL DAMAI",
+      statusPill: "Jangan Ganggu · Malam Natal",
+      musicPlay: "Putar Lagu",
+      musicPause: "Jeda Lagu",
+      snowNormal: "Salju Rintik",
+      snowHeavy: "Salju Lebat",
       heroTitleLine1: "Selamat Natal,",
-      heroTitleLine2: "Tolong Jangan Telepon.",
-      heroSubtitle:
-        "Semoga malam Natalmu hangat, penuh cahaya, dan meriah — cukup dari kejauhan. Tahun ini kita merayakan sukacita tanpa drama masa lalu di layar ponsel.",
-      ctaCreateCard: "Buat Kartu Ucapan",
-      ctaCelebrate: "✨ Nyalakan Kemeriahan",
-      peaceUnit: "kali",
-      peaceLabel: "Kedamaian Natal berhasil dijaga",
-      incomingCall: "PANGGILAN MASUK · MALAM NATAL",
-      callerPast: "Masa Lalu",
-      callerDrama: "Drama 2025",
-      callerGhost: "Teman Musiman",
-      btnDecline: "Tolak & Damai",
-      btnAccept: "Angkat?",
-      peaceTitle: "Panggilan Ditolak",
-      peaceDesc:
-        "Selamat Natal untukmu di sana. Di sini cokelat panas masih hangat, lampu pohon menyala, dan hati tetap tenang.",
-      peaceQuote: '"Merry Christmas, please don\'t call."',
-      btnRingAgain: "Simulasi Panggilan Lagi",
-      studioEyebrow: "STUDIO KARTU UCAPAN",
-      studioTitle: "Ucapan Natal yang Jujur & Berkelas",
+      heroTitleLine2: "Jangan Telepon.",
+      ctaCreateCard: "Tulis Ucapan",
+      ctaNextPoem: "✦ Puisi Lain",
+      lyricsReady: "Siap diputar",
+      lyricsPlaying: "Sedang diputar",
+      lyricsPaused: "Dijeda",
+      lyricsLoading: "Memuat lirik tersinkronisasi...",
+      lyricsFallback: "Lirik tersinkronisasi belum termuat — lagu tetap bisa diputar.",
+      lyricsHint: "Klik baris lirik mana saja untuk lompat ke bagian itu",
+      btnVideo: "Video",
+      studioEyebrow: "KARTU UCAPAN",
+      studioTitle: "Tulis Ucapan Natalmu Sendiri",
       studioDesc:
-        "Pilih nuansa ucapan, tulis nama penerima (opsional), lalu salin untuk dikirim — atau cukup simpan untuk diri sendiri.",
-      labelRecipient: "Untuk siapa? (opsional)",
+        "Pilih nada yang paling pas buat malam ini, isi nama kalau mau, lalu salin — entah buat dikirim, atau sekadar disimpan sendiri.",
+      labelRecipient: "Buat siapa? (opsional)",
       labelSender: "Dari siapa? (opsional)",
-      labelMood: "Pilih Nuansa Ucapan",
+      labelMood: "Pilih Suasana",
       moodWarm: "🕯️ Hangat dari Jauh",
-      moodBoundary: "🔕 Elegan & Tegas",
-      moodNostalgia: "❄️ Nostalgia Malam",
-      moodFestive: "🥂 Meriah & Santai",
-      btnShuffle: "🎲 Acak Kalimat",
-      btnCopy: "📋 Salin Ucapan",
-      manifestoEyebrow: "MANIFESTO NATAL DAMAI",
-      manifestoTitle: "Tiga Aturan Malam Ini",
-      rule1Title: "Rayakan dengan Meriah",
+      moodBoundary: "🔕 Jaga Jarak",
+      moodNostalgia: "❄️ Nostalgia Desember",
+      moodFestive: "🥂 Santai Aja",
+      btnShuffle: "Ganti Kalimat",
+      btnCopy: "Salin Kartu",
+      postcardTag: "❄ 25 DES · JANGAN GANGGU",
+      manifestoEyebrow: "CATATAN MALAM NATAL",
+      manifestoTitle: "Biar Natal Ini Lebih Tenang",
+      rule1Title: "Rayakan Bareng yang Benar-Benar Ada",
       rule1Desc:
-        "Nyalakan lampu Natal paling terang, putar musik favorit, dan nikmati kebersamaan dengan orang-orang yang benar-benar hadir untukmu.",
-      rule2Title: "Jaga Batasan dengan Elegan",
+        "Nyalakan lampu paling hangat, putar lagu kesukaan, dan nikmati malam ini sama orang-orang yang tulus nemenin kamu.",
+      rule2Title: "Senyap Itu Bukan Berarti Benci",
       rule2Desc:
-        "Mengaktifkan mode Jangan Ganggu bukan berarti membenci. Kadang cara terbaik merayakan Natal adalah menjaga ketenangan pikiran sendiri.",
-      rule3Title: "Doakan Baik dari Kejauhan",
+        "Menyalakan mode Jangan Ganggu bukan soal dendam. Kadang cara paling sederhana buat sayang sama diri sendiri ya menjaga kepala tetap tenang.",
+      rule3Title: "Doakan Baik, Meski dari Jauh",
       rule3Desc:
-        "Seperti pesan di balik lagu Bleachers: kita bisa mendoakan kebahagiaan seseorang di hari Natal, tanpa harus membuka pintu yang sudah ditutup.",
-      footerCredit:
-        'Terinspirasi dari <strong>"Merry Christmas, Please Don\'t Call"</strong> oleh Bleachers · Dibuat dengan kehangatan Natal & batasan yang sehat.',
-      toPrefix: "Untuk:",
-      defaultRecipient: "Kamu di Seberang Sana",
-      defaultSender: "Aku yang Sudah Tenang",
-      toastDeclined: "✨ Panggilan ditolak dengan elegan. Selamat Natal yang damai!",
-      toastAcceptWarn:
-        "🎄 Yakin mau angkat? Lagu Bleachers sudah memperingatkanmu. Minum cokelat hangat saja!",
-      toastCopied: "📋 Ucapan Natal berhasil disalin ke clipboard!",
-      toastCopyFail: "Gagal menyalin otomatis — silakan salin teks secara manual.",
-      toastCelebrate: "🎉 Kemeriahan Natal dinyalakan! Semoga malammu penuh cahaya.",
+        "Kita tetap bisa berharap seseorang punya Natal yang indah, tanpa harus membuka lagi pintu yang memang sudah waktunya ditutup.",
+      srcMusicLabel: "Musik:",
+      srcLyricsLabel: "Sinkronisasi Lirik:",
+      srcPoemLabel: "Sumber Puisi:",
+      footerCredit: "Selamat Natal — semoga malammu hangat, meriah, dan tenang.",
+      toPrefix: "Buat:",
+      defaultRecipient: "Kamu di seberang sana",
+      defaultSender: "Aku yang sudah tenang",
+      toastCopied: "Kartu ucapan sudah disalin ke clipboard.",
+      toastCopyFail: "Gagal menyalin otomatis — silakan blok dan salin teksnya manual ya.",
+      toastPlayerLoading: "Sebentar ya, pemutar lagu sedang disiapkan...",
+      toastPoemChanged: "Puisi diganti — diambil dari PoetryDB.",
     },
     en: {
-      statusPill: "Do Not Disturb · Christmas 2026",
-      soundOff: "Sound Off",
-      soundOn: "Sound On",
+      statusPill: "Do Not Disturb · Christmas Eve",
+      musicPlay: "Play Song",
+      musicPause: "Pause Song",
       snowNormal: "Gentle Snow",
       snowHeavy: "Snowstorm",
-      eyebrow: "INSPIRED BY BLEACHERS · PEACEFUL HOLIDAY EDITION",
       heroTitleLine1: "Merry Christmas,",
       heroTitleLine2: "Please Don't Call.",
-      heroSubtitle:
-        "Wishing you a bright, warm, and festive holiday — strictly from afar. This year we celebrate joy without old ghosts lighting up the phone screen.",
-      ctaCreateCard: "Create Greeting Card",
-      ctaCelebrate: "✨ Spark the Festivity",
-      peaceUnit: "times",
-      peaceLabel: "Holiday peace successfully protected",
-      incomingCall: "INCOMING CALL · CHRISTMAS EVE",
-      callerPast: "The Past",
-      callerDrama: "2025 Drama",
-      callerGhost: "Seasonal Friend",
-      btnDecline: "Decline & Peace",
-      btnAccept: "Answer?",
-      peaceTitle: "Call Declined",
-      peaceDesc:
-        "Merry Christmas to you out there. Over here the cocoa is warm, the tree lights are glowing, and my heart is finally quiet.",
-      peaceQuote: '"Merry Christmas, please don\'t call."',
-      btnRingAgain: "Simulate Another Call",
-      studioEyebrow: "GREETING CARD STUDIO",
-      studioTitle: "Honest & Classy Holiday Wishes",
+      ctaCreateCard: "Write a Card",
+      ctaNextPoem: "✦ Another Poem",
+      lyricsReady: "Ready to play",
+      lyricsPlaying: "Now playing",
+      lyricsPaused: "Paused",
+      lyricsLoading: "Loading synced lyrics...",
+      lyricsFallback: "Synced lyrics couldn't load — you can still play the song.",
+      lyricsHint: "Click any lyric line to jump straight to that moment",
+      btnVideo: "Video",
+      studioEyebrow: "GREETING CARD",
+      studioTitle: "Write Your Own Holiday Note",
       studioDesc:
-        "Pick your holiday mood, add a name if you'd like, and copy a festive card — to send, or just keep for yourself.",
+        "Pick the tone that fits tonight, add a name if you'd like, and copy it — to send out, or just keep for yourself.",
       labelRecipient: "To whom? (optional)",
       labelSender: "From whom? (optional)",
-      labelMood: "Choose Your Vibe",
+      labelMood: "Pick a Mood",
       moodWarm: "🕯️ Warm from Afar",
-      moodBoundary: "🔕 Classy & Boundaried",
-      moodNostalgia: "❄️ Midnight Nostalgia",
-      moodFestive: "🥂 Festive & Chill",
-      btnShuffle: "🎲 Shuffle Line",
-      btnCopy: "📋 Copy Greeting",
-      manifestoEyebrow: "HOLIDAY PEACE MANIFESTO",
-      manifestoTitle: "Three Rules for Tonight",
-      rule1Title: "Celebrate Loudly",
+      moodBoundary: "🔕 Keep Distance",
+      moodNostalgia: "❄️ December Nostalgia",
+      moodFestive: "🥂 Keep It Light",
+      btnShuffle: "Another Line",
+      btnCopy: "Copy Card",
+      postcardTag: "❄ DEC 25 · DO NOT DISTURB",
+      manifestoEyebrow: "CHRISTMAS EVE NOTES",
+      manifestoTitle: "Keeping Tonight Quiet & Bright",
+      rule1Title: "Celebrate with Those Who Show Up",
       rule1Desc:
-        "Turn on the brightest Christmas lights, queue your favorite records, and soak in the joy with the people who truly show up for you.",
-      rule2Title: "Guard Your Peace with Grace",
+        "Turn on the warmest lights, play your favorite records, and spend tonight with the people who are genuinely here for you.",
+      rule2Title: "Silence Isn't Bitterness",
       rule2Desc:
-        "Turning on Do Not Disturb isn't bitterness. Sometimes the kindest holiday gift is protecting your own quiet.",
+        "Keeping Do Not Disturb on isn't about holding grudges. Sometimes the kindest gift is protecting your own peace of mind.",
       rule3Title: "Wish Well from Afar",
       rule3Desc:
-        "Just like the Bleachers song: you can genuinely hope someone has a wonderful Christmas without reopening a closed door.",
-      footerCredit:
-        'Inspired by <strong>"Merry Christmas, Please Don\'t Call"</strong> by Bleachers · Crafted with festive warmth & healthy boundaries.',
+        "You can honestly hope someone has a wonderful Christmas without reopening a door that was meant to stay closed.",
+      srcMusicLabel: "Music:",
+      srcLyricsLabel: "Synced Lyrics:",
+      srcPoemLabel: "Poetry Source:",
+      footerCredit: "Merry Christmas — wishing you a warm, bright, and peaceful night.",
       toPrefix: "To:",
-      defaultRecipient: "You, Somewhere Out There",
-      defaultSender: "Me, Finally at Peace",
-      toastDeclined: "✨ Call declined with grace. Have a peaceful Christmas!",
-      toastAcceptWarn:
-        "🎄 Really? Bleachers literally wrote a song warning you. Grab hot cocoa instead!",
-      toastCopied: "📋 Christmas greeting copied to clipboard!",
-      toastCopyFail: "Could not auto-copy — please select and copy manually.",
-      toastCelebrate: "🎉 Festive sparks launched! May your night shine bright.",
-    },
-  };
-
-  const callers = {
-    past: {
-      emoji: "📞",
-      id: {
-        name: "Masa Lalu",
-        note: '"Lagi apa? Tiba-tiba kangen suasana Natal dulu..."',
-      },
-      en: {
-        name: "The Past",
-        note: '"Hey, up late? Just remembered how Christmas used to feel..."',
-      },
-    },
-    drama: {
-      emoji: "🔥",
-      id: {
-        name: "Drama 2025",
-        note: '"Boleh bahas masalah lama sebentar? Cuma lima menit kok..."',
-      },
-      en: {
-        name: "2025 Drama",
-        note: '"Can we unpack everything from last year? Just five minutes..."',
-      },
-    },
-    ghost: {
-      emoji: "👻",
-      id: {
-        name: "Teman Musiman",
-        note: '"Eh lama gak kabar! Selamat Natal ya, btw boleh minta tolong..."',
-      },
-      en: {
-        name: "Seasonal Friend",
-        note: '"Long time no see! Merry Christmas, btw can I ask a huge favor..."',
-      },
+      defaultRecipient: "You, somewhere out there",
+      defaultSender: "Me, finally at peace",
+      toastCopied: "Greeting card copied to clipboard.",
+      toastCopyFail: "Couldn't auto-copy — please select and copy the text manually.",
+      toastPlayerLoading: "Hang on, getting the music player ready...",
+      toastPoemChanged: "Loaded another poem from PoetryDB.",
     },
   };
 
   const greetings = {
     warm: {
       id: [
-        "Selamat Natal. Aku sungguh berharap harimu penuh kehangatan dan tawa — cukup rayakan di sana, biarkan teleponku tetap sunyi malam ini.",
-        "Semoga lampu Natalmu menyala terang dan rumahmu penuh kebahagiaan. Aku mendoakan yang terbaik untukmu dari kejauhan.",
-        "Selamat Natal! Semoga semua hal baik datang menghampirimu di penghujung tahun ini — tanpa perlu kita mengulang cerita lama.",
+        "Selamat Natal. Semoga malammu di sana hangat dan ramai tawa — cukup sampai di situ ya, biarkan ponselku sepi malam ini.",
+        "Semoga pohon Natalmu menyala paling terang dan hatimu tenang. Dari jauh, aku tetap mendoakan yang baik-baik buatmu.",
+        "Selamat Natal. Semoga banyak hal baik menghampirimu di akhir tahun ini — tanpa perlu kita mengulang cerita lama.",
       ],
       en: [
-        "Merry Christmas. I genuinely hope your night is full of warmth and laughter — celebrate brightly over there, and let my phone stay quiet tonight.",
-        "May your tree shine bright and your table stay warm. Sending you nothing but good wishes from a peaceful distance.",
-        "Merry Christmas! Hoping every good thing finds you this season — no late-night phone calls required.",
+        "Merry Christmas. I truly hope your night is warm and full of laughter — celebrate brightly over there, and let my phone stay quiet tonight.",
+        "May your tree shine bright and your table stay warm. Sending good wishes your way from a peaceful distance.",
+        "Merry Christmas. Hoping every good thing finds you this season — no late-night phone calls needed.",
       ],
     },
     boundary: {
       id: [
-        "Selamat Natal, tolong jangan telepon. Bukan karena marah, hanya saja kedamaian yang kubangun tahun ini terlalu berharga untuk diganggu.",
-        "Merry Christmas! Mode Jangan Ganggu aktif sampai tahun baru. Semoga harimu indah, dan notifikasiku tetap kosong.",
-        "Selamat merayakan Natal dengan penuh sukacita. Mari saling menghormati ruang masing-masing sebagai kado terbaik tahun ini.",
+        "Selamat Natal, jangan telepon ya. Bukan lagi marah, cuma ketenangan yang susah payah kubangun tahun ini sayang banget kalau harus rusak lagi.",
+        "Selamat Natal. Mode Jangan Ganggu aktif sampai tahun baru — semoga harimu menyenangkan, dan notifikasiku tetap sepi.",
+        "Selamat merayakan Natal dengan penuh sukacita. Biar kado terbaik tahun ini adalah kita yang sama-sama tenang di ruang masing-masing.",
       ],
       en: [
-        "Merry Christmas, please don't call. No hard feelings — the peace I built this year is simply too precious to interrupt.",
-        "Happy Holidays! Do Not Disturb stays on until New Year's. Wishing you joy, and wishing my phone total silence.",
-        "Wishing you a wonderful Christmas. Let's give each other the best gift possible this year: mutual peace and quiet.",
+        "Merry Christmas, please don't call. No hard feelings — the peace I built this year is just too precious to interrupt.",
+        "Happy Holidays. Do Not Disturb stays on until New Year's. Wishing you joy, and wishing my phone total quiet.",
+        "Wishing you a lovely Christmas. Let's give each other the best gift possible this year: mutual peace and quiet.",
       ],
     },
     nostalgia: {
       id: [
-        "Di bawah salju Desember dan cahaya lampu kota, aku ingat kita pernah tertawa. Selamat Natal — semoga kenangan itu tetap indah sebagai kenangan.",
-        "Malam Natal selalu punya cara membuat rindu terasa keras. Tapi malam ini, aku memilih memutar lagu Bleachers dan tersenyum pada bab yang sudah selesai.",
-        "Selamat Natal di malam yang dingin ini. Kita sudah berjalan jauh di jalan masing-masing, dan ternyata rasanya jauh lebih hangat.",
+        "Desember selalu punya cara bikin kenangan terasa dekat lagi. Selamat Natal — biar cerita lama tetap manis di tempatnya.",
+        "Di bawah lampu malam Natal dan udara dingin akhir tahun, aku ingat kita pernah tertawa. Semoga kamu baik-baik saja di jalanmu sekarang.",
+        "Malam Natal kadang memang bikin rindu terasa lebih nyaring. Tapi malam ini aku memilih menyeduh minuman hangat dan berdamai dengan yang sudah berlalu.",
       ],
       en: [
-        "Under December lights and quiet midnight skies, I remember we used to laugh. Merry Christmas — may the memory stay warm as a memory.",
-        "Christmas Eve always makes nostalgia loud. Tonight I'm spinning Bleachers, sipping cocoa, and smiling at a chapter well closed.",
-        "Merry Christmas on this quiet winter night. We've both walked far down different roads, and it turns out the air is warmer here.",
+        "December always finds a way to make old memories feel close. Merry Christmas — may the good parts stay warm where they belong.",
+        "Under Christmas lights and quiet winter skies, I remember we used to laugh. Hope life is treating you kindly on your road.",
+        "Christmas Eve can make nostalgia loud. Tonight I'm pouring something warm, spinning Bleachers, and smiling at a chapter well closed.",
       ],
     },
     festive: {
       id: [
-        "Selamat Natal! Saatnya makan enak, nyalakan lampu paling meriah, dan blokir semua drama sampai tahun depan! 🎄🥂",
-        "Ho ho ho! Kado terbaik Natal ini: cokelat panas, playlist asyik, dan ponsel dalam mode pesawat. Selamat bersenang-senang!",
-        "Selamat Natal yang super meriah! Semoga hatimu penuh sukacita, dompetmu aman, dan teleponmu bebas dari pesan 'lagi apa?' tengah malam.",
+        "Selamat Natal! Saatnya makan enak, nyalain lampu paling terang, dan taruh HP di mode pesawat sampai tahun baru. 🎄🥂",
+        "Selamat Natal! Kado terbaik tahun ini sederhana: makanan enak, lagu asyik, dan bebas dari pesan 'lagi apa?' tengah malam.",
+        "Natal yang meriah buatmu! Semoga meja makan penuh, hati ringan, dan semua drama cukup ditinggal di tahun lalu.",
       ],
       en: [
-        "Merry Christmas! Time for good food, blindingly bright fairy lights, and leaving all drama on silent until next year! 🎄🥂",
-        "Ho ho ho! The best gift this Christmas: hot cocoa, great music, and Airplane Mode. Have a brilliantly festive night!",
-        "Have the merriest, brightest Christmas! May your plate be full, your spirits high, and your phone free of midnight 'u up?' calls.",
+        "Merry Christmas! Time for good food, blindingly bright fairy lights, and Airplane Mode until next year. 🎄🥂",
+        "Merry Christmas! Best gift this year: great food, good music, and zero midnight 'u up?' texts.",
+        "Have the brightest, merriest Christmas! May your plate stay full, your heart light, and all old drama stay behind.",
       ],
     },
   };
 
+  // Verified public-domain fallback poems from PoetryDB (used immediately while live API loads)
+  const fallbackPoems = [
+    {
+      title: "In Memoriam A.H.H.: 78",
+      author: "Lord Alfred Tennyson",
+      excerpt:
+        "Again at Christmas did we weave\nThe holly round the Christmas hearth;\nThe silent snow possess'd the earth,\nAnd calmly fell our Christmas-eve.",
+    },
+    {
+      title: "Winter Song",
+      author: "Wilfred Owen",
+      excerpt:
+        "The browns, the olives, and the yellows died,\nAnd were swept up to heaven; where they glowed\nEach dawn and set of sun till Christmastide,\nAnd when the land lay pale for them, pale-snowed.",
+    },
+    {
+      title: "Winter Heavens",
+      author: "George Meredith",
+      excerpt:
+        "Sharp is the night, but stars with frost alive\nLeap off the rim of earth across the dome.\nIt is a night to make the heavens our home\nMore than the nest whereto apace we strive.",
+    },
+    {
+      title: "Song: The Winter it is Past",
+      author: "Robert Burns",
+      excerpt:
+        "The winter it is past, and the summer comes at last\nAnd the small birds, they sing on ev'ry tree;\nNow ev'ry thing is glad, while I am very sad,\nSince my true love is parted from me.",
+    },
+  ];
+
   // ---------------------------------------------------------
-  // 2. App State
+  // 2. App State & DOM References
   // ---------------------------------------------------------
   let currentLang = "id";
-  let currentCaller = "past";
   let currentMood = "warm";
   let messageIndex = 0;
-  let peaceCount = Number(localStorage.getItem("mcpdc_peace_count") || "0");
-  let soundEnabled = false;
   let blizzardMode = false;
-  let audioCtx = null;
   let toastTimer = null;
+
+  // Poetry state
+  let poemPool = [...fallbackPoems];
+  let currentPoemIdx = 0;
+
+  // Music & Synced Lyrics state
+  const PRIMARY_YT_ID = "aMqOtlVwQYM"; // Bleachers - Topic (Official Studio Audio, 3:22)
+  const FALLBACK_YT_ID = "aBpYk9vuneE"; // BleachersVEVO (Official Music Video)
+  let activeYtId = PRIMARY_YT_ID;
+  let ytPlayer = null;
+  let ytReady = false;
+  let isPlaying = false;
+  let isMuted = false;
+  let isSeeking = false;
+  let trackDuration = 202;
+  let lyricEntries = [];
+  let activeLyricIdx = -1;
+  let userManualScrollUntil = 0;
+  let syncIntervalId = null;
 
   // DOM Elements
   const lightStrand = document.getElementById("light-strand");
-  const soundToggle = document.getElementById("sound-toggle");
-  const soundIcon = document.getElementById("sound-icon");
+  const musicToggleTop = document.getElementById("music-toggle-top");
+  const musicTopIcon = document.getElementById("music-top-icon");
   const blizzardToggle = document.getElementById("blizzard-toggle");
   const langButtons = document.querySelectorAll(".lang-btn");
-  const peaceCountEl = document.getElementById("peace-count");
-  const celebrateBtn = document.getElementById("celebrate-btn");
 
-  const phoneFrame = document.getElementById("phone-frame");
-  const callScreen = document.getElementById("call-screen");
-  const peaceScreen = document.getElementById("peace-screen");
-  const callerEmojiEl = document.getElementById("caller-emoji");
-  const callerNameEl = document.getElementById("caller-name");
-  const callerNoteEl = document.getElementById("caller-note");
-  const presetChips = document.querySelectorAll(".preset-chip");
-  const declineBtn = document.getElementById("decline-btn");
-  const acceptBtn = document.getElementById("accept-btn");
-  const ringAgainBtn = document.getElementById("ring-again-btn");
+  const heroPoemEl = document.getElementById("hero-poem");
+  const poemLinesEl = document.getElementById("poem-lines");
+  const poemTitleAuthorEl = document.getElementById("poem-title-author");
+  const nextPoemBtn = document.getElementById("next-poem-btn");
+
+  const equalizerEl = document.getElementById("equalizer");
+  const lyricsStatusEl = document.getElementById("lyrics-status");
+  const playPauseBtn = document.getElementById("play-pause-btn");
+  const playPauseIcon = document.getElementById("play-pause-icon");
+  const lyricsViewport = document.getElementById("lyrics-viewport");
+  const lyricsListEl = document.getElementById("lyrics-list");
+  const seekBar = document.getElementById("seek-bar");
+  const timeCurrentEl = document.getElementById("time-current");
+  const timeTotalEl = document.getElementById("time-total");
+  const muteBtn = document.getElementById("mute-btn");
+  const toggleVideoBtn = document.getElementById("toggle-video-btn");
+  const ytDrawer = document.getElementById("yt-drawer");
 
   const recipientInput = document.getElementById("recipient-input");
   const senderInput = document.getElementById("sender-input");
   const moodButtons = document.querySelectorAll(".mood-btn");
   const shuffleCardBtn = document.getElementById("shuffle-card-btn");
   const copyCardBtn = document.getElementById("copy-card-btn");
+  const postcardTagEl = document.querySelector(".postcard-tag");
   const cardToEl = document.getElementById("card-to");
   const cardMessageEl = document.getElementById("card-message");
   const cardFromEl = document.getElementById("card-from");
@@ -280,46 +281,7 @@
   }
 
   // ---------------------------------------------------------
-  // 4. Gentle Web Audio Festive Synth Chimes (No external files)
-  // ---------------------------------------------------------
-  function playChime(type = "peace") {
-    if (!soundEnabled) return;
-    try {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!audioCtx) audioCtx = new AudioContextClass();
-      if (audioCtx.state === "suspended") audioCtx.resume();
-
-      const now = audioCtx.currentTime;
-      const chords = {
-        peace: [523.25, 659.25, 783.99, 987.77], // Cmaj7 warm holiday bell
-        celebrate: [587.33, 739.99, 880.0, 1174.66], // D major sparkle
-        warn: [311.13, 277.18], // playful descending nudge
-      };
-      const notes = chords[type] || chords.peace;
-
-      notes.forEach((freq, idx) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type === "warn" ? "triangle" : "sine";
-        osc.frequency.setValueAtTime(freq, now + idx * 0.08);
-
-        gain.gain.setValueAtTime(0.001, now + idx * 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.08 + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.08 + 0.75);
-
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-
-        osc.start(now + idx * 0.08);
-        osc.stop(now + idx * 0.08 + 0.8);
-      });
-    } catch {
-      // Audio playback blocked or unavailable; fail silently
-    }
-  }
-
-  // ---------------------------------------------------------
-  // 5. Toast Notification Helper
+  // 4. Toast Notification Helper
   // ---------------------------------------------------------
   function showToast(message) {
     toastEl.textContent = message;
@@ -327,11 +289,368 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       toastEl.classList.remove("show");
-    }, 3200);
+    }, 3000);
   }
 
   // ---------------------------------------------------------
-  // 6. Language & UI Sync
+  // 5. Live PoetryDB Loader (Christmas & Winter Poems)
+  // ---------------------------------------------------------
+  function cleanPoemText(str) {
+    return str
+      .replace(/â€™/g, "'")
+      .replace(/â€˜/g, "'")
+      .replace(/â€”/g, "—")
+      .replace(/â€“/g, "–")
+      .replace(/â€œ/g, '"')
+      .replace(/â€/g, '"')
+      .trim();
+  }
+
+  function extractOpeningStanza(lines) {
+    const cleaned = [];
+    for (const raw of lines) {
+      const line = cleanPoemText(raw);
+      if (!line) {
+        if (cleaned.length >= 4) break;
+        continue;
+      }
+      cleaned.push(line);
+      if (cleaned.length >= 6) break;
+    }
+    return cleaned.length >= 3 ? cleaned.join("\n") : null;
+  }
+
+  function renderPoem(idx, animate = false) {
+    const poem = poemPool[idx % poemPool.length];
+    if (!poem) return;
+
+    const apply = () => {
+      poemLinesEl.textContent = poem.excerpt;
+      poemTitleAuthorEl.textContent = `— ${poem.title}, ${poem.author}`;
+    };
+
+    if (!animate) {
+      apply();
+      return;
+    }
+
+    heroPoemEl.classList.add("fading");
+    setTimeout(() => {
+      apply();
+      heroPoemEl.classList.remove("fading");
+    }, 220);
+  }
+
+  async function fetchPoetryDB() {
+    const endpoints = [
+      "https://poetrydb.org/title/Christmas",
+      "https://poetrydb.org/title/Winter",
+    ];
+
+    try {
+      const results = await Promise.allSettled(
+        endpoints.map((url) =>
+          fetch(url).then((res) => (res.ok ? res.json() : []))
+        )
+      );
+
+      const seenTitles = new Set(fallbackPoems.map((p) => p.title.toLowerCase()));
+      const livePoems = [];
+
+      for (const res of results) {
+        if (res.status !== "fulfilled" || !Array.isArray(res.value)) continue;
+        for (const item of res.value) {
+          const lineCount = Number(item.linecount || 0);
+          if (!item.title || !item.author || !Array.isArray(item.lines)) continue;
+          if (lineCount < 4 || lineCount > 48) continue;
+
+          const key = item.title.toLowerCase();
+          if (seenTitles.has(key)) continue;
+
+          const excerpt = extractOpeningStanza(item.lines);
+          if (!excerpt || excerpt.length > 340) continue;
+
+          seenTitles.add(key);
+          livePoems.push({
+            title: cleanPoemText(item.title),
+            author: cleanPoemText(item.author),
+            excerpt,
+          });
+        }
+      }
+
+      if (livePoems.length > 0) {
+        poemPool = [...fallbackPoems, ...livePoems];
+        // Pick a fresh random poem on initial load so visitors see variety from PoetryDB
+        currentPoemIdx = Math.floor(Math.random() * poemPool.length);
+        renderPoem(currentPoemIdx, true);
+      }
+    } catch {
+      // Keep verified fallback poems silently
+    }
+  }
+
+  function showRandomPoem() {
+    if (poemPool.length <= 1) return;
+    let nextIdx = currentPoemIdx;
+    while (nextIdx === currentPoemIdx) {
+      nextIdx = Math.floor(Math.random() * poemPool.length);
+    }
+    currentPoemIdx = nextIdx;
+    renderPoem(currentPoemIdx, true);
+    showToast(i18n[currentLang].toastPoemChanged);
+  }
+
+  // ---------------------------------------------------------
+  // 6. Synced Lyrics via LRCLIB + Official YouTube IFrame API
+  // ---------------------------------------------------------
+  function formatTime(sec) {
+    const safe = Math.max(0, Math.floor(sec || 0));
+    const m = Math.floor(safe / 60);
+    const s = safe % 60;
+    return `${m}:${String(s).padStart(2, "0")}`;
+  }
+
+  function parseLrc(lrcText) {
+    const lines = lrcText.split(/\r?\n/);
+    const parsed = [];
+    const regex = /^\[(\d{2}):(\d{2}(?:\.\d{1,3})?)\]\s*(.*)$/;
+
+    for (const raw of lines) {
+      const match = raw.match(regex);
+      if (!match) continue;
+      const mins = Number(match[1]);
+      const secs = Number(match[2]);
+      const time = mins * 60 + secs;
+      const text = match[3].trim();
+      parsed.push({
+        time,
+        text: text || "♪ · · ·",
+        instrumental: !text,
+      });
+    }
+
+    return parsed.sort((a, b) => a.time - b.time);
+  }
+
+  function renderLyricsList() {
+    if (!lyricEntries.length) {
+      lyricsListEl.innerHTML = `<p class="lyrics-placeholder" data-i18n="lyricsFallback">${i18n[currentLang].lyricsFallback}</p>`;
+      return;
+    }
+
+    lyricsListEl.innerHTML = "";
+    lyricEntries.forEach((entry, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `lyric-line${entry.instrumental ? " instrumental" : ""}`;
+      btn.dataset.index = String(idx);
+      btn.dataset.time = String(entry.time);
+      btn.textContent = entry.text;
+
+      btn.addEventListener("click", () => {
+        seekToTime(entry.time, true);
+      });
+
+      lyricsListEl.appendChild(btn);
+    });
+  }
+
+  async function fetchSyncedLyrics() {
+    const url =
+      "https://lrclib.net/api/get?artist_name=Bleachers&track_name=Merry+Christmas%2C+Please+Don%27t+Call";
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("LRCLIB HTTP error");
+      const data = await res.json();
+
+      if (data.duration) {
+        trackDuration = Math.round(data.duration);
+        seekBar.max = String(trackDuration);
+        timeTotalEl.textContent = formatTime(trackDuration);
+      }
+
+      if (data.syncedLyrics) {
+        lyricEntries = parseLrc(data.syncedLyrics);
+        renderLyricsList();
+        return;
+      }
+
+      throw new Error("No synced lyrics returned");
+    } catch {
+      lyricEntries = [];
+      renderLyricsList();
+    }
+  }
+
+  function highlightLyricAtTime(currentSec) {
+    if (!lyricEntries.length) return;
+
+    let newIdx = -1;
+    for (let i = 0; i < lyricEntries.length; i++) {
+      if (currentSec + 0.15 >= lyricEntries[i].time) {
+        newIdx = i;
+      } else {
+        break;
+      }
+    }
+
+    if (newIdx === activeLyricIdx) return;
+    activeLyricIdx = newIdx;
+
+    const nodes = lyricsListEl.querySelectorAll(".lyric-line");
+    nodes.forEach((node, idx) => {
+      node.classList.toggle("active", idx === activeLyricIdx);
+      node.classList.toggle("past", activeLyricIdx > -1 && idx < activeLyricIdx);
+    });
+
+    // Smooth auto-scroll active line into viewport center unless user just scrolled manually
+    if (activeLyricIdx >= 0 && Date.now() > userManualScrollUntil) {
+      const activeNode = nodes[activeLyricIdx];
+      if (activeNode) {
+        const targetTop =
+          activeNode.offsetTop -
+          lyricsViewport.clientHeight / 2 +
+          activeNode.clientHeight / 2;
+        lyricsViewport.scrollTo({
+          top: Math.max(0, targetTop),
+          behavior: "smooth",
+        });
+      }
+    }
+  }
+
+  function updatePlaybackUI() {
+    const dict = i18n[currentLang];
+    equalizerEl.classList.toggle("playing", isPlaying);
+    playPauseIcon.textContent = isPlaying ? "❚❚" : "▶";
+    musicTopIcon.textContent = isPlaying ? "❚❚" : "▶";
+    musicToggleTop.classList.toggle("active", isPlaying);
+
+    const topLabel = musicToggleTop.querySelector(".btn-label");
+    topLabel.textContent = isPlaying ? dict.musicPause : dict.musicPlay;
+
+    lyricsStatusEl.textContent = isPlaying
+      ? dict.lyricsPlaying
+      : ytReady && Number(seekBar.value) > 0
+      ? dict.lyricsPaused
+      : dict.lyricsReady;
+  }
+
+  function startSyncLoop() {
+    stopSyncLoop();
+    syncIntervalId = setInterval(() => {
+      if (!ytPlayer || !ytReady || typeof ytPlayer.getCurrentTime !== "function") return;
+      const now = ytPlayer.getCurrentTime();
+      const dur = ytPlayer.getDuration ? ytPlayer.getDuration() : trackDuration;
+
+      if (dur && dur > 0) {
+        trackDuration = dur;
+        seekBar.max = String(Math.floor(dur));
+        timeTotalEl.textContent = formatTime(dur);
+      }
+
+      if (!isSeeking) {
+        seekBar.value = String(now);
+        timeCurrentEl.textContent = formatTime(now);
+      }
+
+      highlightLyricAtTime(now);
+    }, 150);
+  }
+
+  function stopSyncLoop() {
+    if (syncIntervalId) {
+      clearInterval(syncIntervalId);
+      syncIntervalId = null;
+    }
+  }
+
+  function togglePlayPause() {
+    if (!ytReady || !ytPlayer) {
+      showToast(i18n[currentLang].toastPlayerLoading);
+      return;
+    }
+    if (isPlaying) {
+      ytPlayer.pauseVideo();
+    } else {
+      ytPlayer.playVideo();
+    }
+  }
+
+  function seekToTime(seconds, autoPlay = false) {
+    if (!ytReady || !ytPlayer) {
+      showToast(i18n[currentLang].toastPlayerLoading);
+      return;
+    }
+    ytPlayer.seekTo(seconds, true);
+    timeCurrentEl.textContent = formatTime(seconds);
+    seekBar.value = String(seconds);
+    highlightLyricAtTime(seconds);
+    if (autoPlay && !isPlaying) {
+      ytPlayer.playVideo();
+    }
+  }
+
+  function initYouTubeAPI() {
+    window.onYouTubeIframeAPIReady = () => {
+      const playerVars = {
+        playsinline: 1,
+        rel: 0,
+        modestbranding: 1,
+      };
+      if (window.location.protocol.startsWith("http")) {
+        playerVars.origin = window.location.origin;
+      }
+
+      ytPlayer = new window.YT.Player("yt-player-host", {
+        videoId: activeYtId,
+        playerVars,
+        events: {
+          onReady: () => {
+            ytReady = true;
+            const dur = ytPlayer.getDuration();
+            if (dur > 0) {
+              trackDuration = dur;
+              seekBar.max = String(Math.floor(dur));
+              timeTotalEl.textContent = formatTime(dur);
+            }
+            updatePlaybackUI();
+          },
+          onStateChange: (event) => {
+            const YTState = window.YT.PlayerState;
+            if (event.data === YTState.PLAYING) {
+              isPlaying = true;
+              startSyncLoop();
+            } else if (event.data === YTState.PAUSED || event.data === YTState.ENDED) {
+              isPlaying = false;
+              stopSyncLoop();
+              if (event.data === YTState.ENDED) {
+                activeLyricIdx = -1;
+                highlightLyricAtTime(0);
+              }
+            }
+            updatePlaybackUI();
+          },
+          onError: () => {
+            // If studio Topic audio embed is restricted in a region, fall back to Official Music Video
+            if (activeYtId !== FALLBACK_YT_ID && ytPlayer) {
+              activeYtId = FALLBACK_YT_ID;
+              ytPlayer.loadVideoById(FALLBACK_YT_ID);
+            }
+          },
+        },
+      });
+    };
+
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    tag.async = true;
+    document.head.appendChild(tag);
+  }
+
+  // ---------------------------------------------------------
+  // 7. Language & Greeting Card Sync
   // ---------------------------------------------------------
   function applyLanguage() {
     const dict = i18n[currentLang];
@@ -339,36 +658,21 @@
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
-      if (!dict[key]) return;
-      if (key === "footerCredit") {
-        el.innerHTML = dict[key];
-      } else {
-        el.textContent = dict[key];
-      }
+      if (dict[key]) el.textContent = dict[key];
     });
 
-    // Update dynamic button labels
-    const soundLabel = soundToggle.querySelector(".btn-label");
-    soundLabel.textContent = soundEnabled ? dict.soundOn : dict.soundOff;
+    postcardTagEl.textContent = dict.postcardTag;
 
     const snowLabel = blizzardToggle.querySelector(".btn-label");
     snowLabel.textContent = blizzardMode ? dict.snowHeavy : dict.snowNormal;
 
-    // Update input placeholders
     recipientInput.placeholder =
-      currentLang === "id" ? "Contoh: Kamu di Seberang Sana" : "e.g., You, Somewhere Out There";
+      currentLang === "id" ? "Misal: Kamu di seberang sana" : "e.g., You, somewhere out there";
     senderInput.placeholder =
-      currentLang === "id" ? "Contoh: Aku yang Sudah Tenang" : "e.g., Me, Finally at Peace";
+      currentLang === "id" ? "Misal: Aku yang sudah tenang" : "e.g., Me, finally at peace";
 
-    updateCallerDisplay();
+    updatePlaybackUI();
     updatePostcard();
-  }
-
-  function updateCallerDisplay() {
-    const data = callers[currentCaller];
-    callerEmojiEl.textContent = data.emoji;
-    callerNameEl.textContent = data[currentLang].name;
-    callerNoteEl.textContent = data[currentLang].note;
   }
 
   function updatePostcard() {
@@ -384,51 +688,49 @@
   }
 
   // ---------------------------------------------------------
-  // 7. Interactive Phone & Studio Events
+  // 8. Event Listeners
   // ---------------------------------------------------------
-  phoneFrame.classList.add("ringing");
-  peaceCountEl.textContent = String(peaceCount);
+  nextPoemBtn.addEventListener("click", showRandomPoem);
+  playPauseBtn.addEventListener("click", togglePlayPause);
+  musicToggleTop.addEventListener("click", togglePlayPause);
 
-  presetChips.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      presetChips.forEach((c) => c.classList.remove("active"));
-      chip.classList.add("active");
-      currentCaller = chip.dataset.caller;
-      updateCallerDisplay();
-    });
+  muteBtn.addEventListener("click", () => {
+    if (!ytReady || !ytPlayer) return;
+    isMuted = !isMuted;
+    if (isMuted) {
+      ytPlayer.mute();
+      muteBtn.textContent = "🔇";
+    } else {
+      ytPlayer.unMute();
+      muteBtn.textContent = "🔊";
+    }
+    muteBtn.classList.toggle("active", isMuted);
   });
 
-  declineBtn.addEventListener("click", () => {
-    peaceCount += 1;
-    localStorage.setItem("mcpdc_peace_count", String(peaceCount));
-    peaceCountEl.textContent = String(peaceCount);
-
-    phoneFrame.classList.remove("ringing");
-    phoneFrame.classList.add("peace-mode");
-    callScreen.classList.add("hidden");
-    peaceScreen.classList.remove("hidden");
-
-    playChime("peace");
-    launchFestiveBurst(window.innerWidth * 0.65, window.innerHeight * 0.45, 55);
-    showToast(i18n[currentLang].toastDeclined);
+  toggleVideoBtn.addEventListener("click", () => {
+    const isOpen = ytDrawer.classList.toggle("open");
+    toggleVideoBtn.classList.toggle("active", isOpen);
   });
 
-  acceptBtn.addEventListener("click", () => {
-    acceptBtn.classList.remove("dodge");
-    void acceptBtn.offsetWidth; // trigger reflow for animation replay
-    acceptBtn.classList.add("dodge");
-    playChime("warn");
-    showToast(i18n[currentLang].toastAcceptWarn);
+  seekBar.addEventListener("input", () => {
+    isSeeking = true;
+    timeCurrentEl.textContent = formatTime(Number(seekBar.value));
   });
 
-  ringAgainBtn.addEventListener("click", () => {
-    phoneFrame.classList.remove("peace-mode");
-    phoneFrame.classList.add("ringing");
-    peaceScreen.classList.add("hidden");
-    callScreen.classList.remove("hidden");
+  seekBar.addEventListener("change", () => {
+    isSeeking = false;
+    seekToTime(Number(seekBar.value), false);
   });
 
-  // Greeting Card Studio Events
+  // Pause auto-scroll briefly when user scrolls lyrics manually
+  lyricsViewport.addEventListener("wheel", () => {
+    userManualScrollUntil = Date.now() + 3500;
+  }, { passive: true });
+
+  lyricsViewport.addEventListener("touchstart", () => {
+    userManualScrollUntil = Date.now() + 3500;
+  }, { passive: true });
+
   recipientInput.addEventListener("input", updatePostcard);
   senderInput.addEventListener("input", updatePostcard);
 
@@ -445,7 +747,6 @@
   shuffleCardBtn.addEventListener("click", () => {
     messageIndex += 1;
     updatePostcard();
-    playChime("peace");
   });
 
   copyCardBtn.addEventListener("click", async () => {
@@ -453,26 +754,9 @@
     try {
       await navigator.clipboard.writeText(textToCopy);
       showToast(i18n[currentLang].toastCopied);
-      launchFestiveBurst(window.innerWidth * 0.5, window.innerHeight * 0.65, 36);
-      playChime("celebrate");
     } catch {
       showToast(i18n[currentLang].toastCopyFail);
     }
-  });
-
-  celebrateBtn.addEventListener("click", () => {
-    launchFestiveBurst(window.innerWidth * 0.3, window.innerHeight * 0.35, 45);
-    launchFestiveBurst(window.innerWidth * 0.7, window.innerHeight * 0.35, 45);
-    playChime("celebrate");
-    showToast(i18n[currentLang].toastCelebrate);
-  });
-
-  soundToggle.addEventListener("click", () => {
-    soundEnabled = !soundEnabled;
-    soundToggle.classList.toggle("active", soundEnabled);
-    soundIcon.textContent = soundEnabled ? "🔔" : "🔇";
-    applyLanguage();
-    if (soundEnabled) playChime("peace");
   });
 
   blizzardToggle.addEventListener("click", () => {
@@ -491,58 +775,33 @@
   });
 
   // ---------------------------------------------------------
-  // 8. Snowfall + Festive Sparkle Burst Canvas
+  // 9. Ambient Snowfall Canvas
   // ---------------------------------------------------------
   const canvas = document.getElementById("snow-canvas");
   const ctx = canvas.getContext("2d");
   let width = 0;
   let height = 0;
   let flakes = [];
-  let sparks = [];
 
   function resizeCanvas() {
     width = canvas.width = window.innerWidth;
     height = canvas.height = window.innerHeight;
-    initFlakes();
-  }
-
-  function initFlakes() {
     const count = Math.min(130, Math.floor((width * height) / 11000));
     flakes = Array.from({ length: count }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
       r: Math.random() * 2.6 + 0.8,
-      speedY: Math.random() * 0.9 + 0.35,
-      drift: Math.random() * 0.6 - 0.3,
+      speedY: Math.random() * 0.85 + 0.35,
+      drift: Math.random() * 0.55 - 0.275,
       opacity: Math.random() * 0.55 + 0.25,
     }));
   }
 
-  function launchFestiveBurst(x, y, count = 40) {
-    const palette = ["#fde68a", "#f59e0b", "#fb7185", "#6ee7b7", "#ffffff"];
-    for (let i = 0; i < count; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const speed = Math.random() * 5.2 + 1.8;
-      sparks.push({
-        x,
-        y,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 1.5,
-        size: Math.random() * 4 + 2,
-        color: palette[i % palette.length],
-        life: 1,
-        decay: Math.random() * 0.018 + 0.012,
-      });
-    }
-  }
-
-  function animateCanvas() {
+  function animateSnow() {
     ctx.clearRect(0, 0, width, height);
+    const speedMult = blizzardMode ? 2.5 : 1;
+    const wind = blizzardMode ? 1.5 : 0.15;
 
-    const speedMult = blizzardMode ? 2.6 : 1;
-    const wind = blizzardMode ? 1.6 : 0.15;
-
-    // Draw snowflakes
     for (const f of flakes) {
       f.y += f.speedY * speedMult;
       f.x += f.drift + wind;
@@ -560,36 +819,20 @@
       ctx.fill();
     }
 
-    // Draw festive sparks
-    for (let i = sparks.length - 1; i >= 0; i--) {
-      const s = sparks[i];
-      s.x += s.vx;
-      s.y += s.vy;
-      s.vy += 0.09; // gentle gravity
-      s.life -= s.decay;
-
-      if (s.life <= 0) {
-        sparks.splice(i, 1);
-        continue;
-      }
-
-      ctx.save();
-      ctx.globalAlpha = s.life;
-      ctx.fillStyle = s.color;
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-
-    requestAnimationFrame(animateCanvas);
+    requestAnimationFrame(animateSnow);
   }
 
-  // Init
+  // ---------------------------------------------------------
+  // 10. Initialize Application
+  // ---------------------------------------------------------
   buildFairyLights();
   resizeCanvas();
+  renderPoem(currentPoemIdx, false);
   applyLanguage();
-  animateCanvas();
+  animateSnow();
+  fetchPoetryDB();
+  fetchSyncedLyrics();
+  initYouTubeAPI();
 
   window.addEventListener("resize", () => {
     buildFairyLights();
